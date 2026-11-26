@@ -1,0 +1,118 @@
+/* ===== עיצוב כללי ===== */
+
+body {
+    background-color: lightgray;
+    color: darkgray;
+}
+
+h2 {
+    color: darkred;
+}
+
+#recipe-title {
+    color: darkred;
+    font-size: 40px;
+}
+
+.highlight {
+    background-color: yellow;
+}
+
+.intro {
+    font-size: 20px;
+    color: darkblue;
+}
+
+
+/* ===== ראש הדף והתפריט ===== */
+
+#nav a:hover {
+    color: darkred;
+}
+
+
+/* ===== אזורי התוכן ===== */
+
+.block {
+    background-color: white;
+    width: 700px;
+    box-shadow: 0 2px 8px gray;
+}
+
+.block:hover {
+    box-shadow: 0 6px 16px gray;
+}
+
+
+/* ===== תמונות ===== */
+
+#main-image {
+    width: 400px;
+    box-shadow: 0 2px 8px gray;
+}
+
+#info-table {
+    width: 100%;
+}
+
+.side-image {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+
+/* ===== רשימות וטבלה ===== */
+
+.ingredients-list li:first-child {
+    color: green;
+}
+
+.steps-list li:last-child {
+    color: blue;
+}
+
+tbody tr:hover {
+    background-color: lightyellow;
+}
+
+
+/* ===== פסאודו-אלמנטים ===== */
+
+.ingredients-list li::before {
+    content: "✓ ";
+    color: green;
+}
+
+h2::after {
+    content: " ✦";
+    color: orange;
+}
+
+#page-footer p::before {
+    content: "© ";
+    color: darkred;
+}
+
+
+/* ===== קופסת הדף ===== */
+
+.container {
+    width: 900px;
+}
+
+
+/* ===== תשובות לשאלות ===== */
+
+/*
+תשובה א:
+עדיף להשתמש בסלקטור class אחד, כי לכל חמשת האזורים
+יש אותה מחלקה block. כך אפשר לעצב את כולם בחוק אחד.
+id מיועד לזהות אלמנט ייחודי בדף.
+
+תשובה ב:
+התמונה התעוותה כי קבענו לה גם רוחב וגם גובה,
+ולכן יחס הממדים המקורי שלה עלול להשתנות.
+כדי למנוע עיוות אפשר להשתמש ב-object-fit: contain,
+ששומר על היחס המקורי ומציג את התמונה בשלמותה.
+*/
