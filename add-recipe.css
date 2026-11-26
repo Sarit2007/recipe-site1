@@ -1,0 +1,124 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    margin: 0;
+    padding: 1rem;
+}
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.field > label,
+legend {
+    font-weight: bold;
+}
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+fieldset {
+    border: 1px solid rgb(246, 165, 178);
+    border-radius: 6px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2e5597;
+    outline: none;
+}
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #2e5597;
+}
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+button {
+    background: rgb(245, 150, 166);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    min-height: 44px;
+    width: 100%;
+    cursor: pointer;
+}
+button:hover {
+    background: rgb(220, 110, 130);
+}
+
+/*
+בעיות במסך צר:
+1. אם הריפוד גדול מדי, נשאר פחות מקום לשדות.
+2. אם השדות אינם מתאימים לרוחב המסך, עלולה להופיע גלילה לצדדים.
+*/
+
+
+/*השדות עוברים לשורה אחת כאשר רוחב המסך הוא 700px ומעלה.*/
+@media (width >= 700px) {
+    form {
+        padding: 2rem;
+    }
+    .row {
+        flex-direction: row;
+    }
+    .row .field {
+        flex: 1;
+        min-width: 0;
+    }
+    button {
+        width: auto;
+        align-self: center;
+    }
+}
+
+/*
+שאלה א':
+id מזהה שדה מסוים ומחבר אותו לתווית באמצעות for.
+name הוא שם הנתון שנשלח בטופס.
+לכל כפתורי הרדיו יש אותו name כדי שאפשר יהיה לבחור רק סוג מנה אחד.
+
+שאלה ב':
+מתחילים בעיצוב למסך קטן כדי שהטופס יתאים גם לטלפונים.
+Media Query מוסיף שינויים למסכים רחבים.
+אם היינו כותבים את הכללים הרגילים אחרי Media Query,
+הם עלולים לדרוס כללים בעלי אותה ספציפיות.
+
+שאלה ג':
+אחרי השליחה, כתובת הדף עשויה לכלול סימן שאלה
+ואחריו את שמות השדות והערכים שלהם.
+זה מלמד ש-name משמש כשם הנתון שנשלח.
+*/
